@@ -17,13 +17,14 @@ typedef struct s_bench
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench);
 void	sort_medium(t_stack **a, t_stack **b, t_bench *bench);
 void	push_back_to_a(t_stack **a, t_stack **b, t_bench *bench);
+void	sort_complex(t_stack **a, t_stack **b, t_bench *bench);
 
 
 double	compute_disorder(t_stack *stack_a);
 int		stack_size(t_stack *stack);
 int		is_sorted(t_stack *stack_a);
 void	assign_index(t_stack *stack_a);
-
+void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 
 
 void	pa(t_stack **a, t_stack **b, t_bench *bench);

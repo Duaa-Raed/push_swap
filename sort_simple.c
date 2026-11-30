@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int	is_sorted(t_stack *stack_a)
+int	is_sorted(t_stack *stack_a)
 {
 	t_stack *current;
 
