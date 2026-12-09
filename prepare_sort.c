@@ -14,62 +14,69 @@
 
 void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 {
-	double disorder = compute_disorder(*a);
-	if (disorder < 0.2)
+	bench->strategy = "Adaptive";
+	if (bench->disorder < 0.2)
+	{
+		bench->complexity = "O(n^2)";
 		sort_simple(a, b, bench);
-	else if (disorder < 0.5)
+	}
+	else if (bench->disorder < 0.5)
+	{
+		bench->complexity = "O(n√n)";
 		sort_medium(a, b, bench);
+	}
 	else
+	{
+		bench->complexity = "O(n log n)";
 		sort_complex(a, b, bench);
+	}
 }
 
-void    assign_index(t_stack *stack_a)
+void	assign_index(t_stack *stack_a)
 {
-    int count;
-    t_stack *current;
-    t_stack *compare;
-    
-    if (!stack_a)
-        return ;
-    current = stack_a;
-    while (current)
-    {
-        count = 0;
-        compare =  stack_a;
-        while (compare)
-        {
-            if(compare->value < current->value)
-            count++;
-            compare = compare->next;
-        }
-        current->index = count;
-        current = current->next;
-    }
+	int		count;
+	t_stack	*current;
+	t_stack	*compare;
+
+	current = stack_a;
+	while (current)
+	{
+		count = 0;
+		compare = stack_a;
+		while (compare)
+		{
+			if (compare->value < current->value)
+				count++;
+			compare = compare->next;
+		}
+		current->index = count;
+		current = current->next;
+	}
 }
 
 double	compute_disorder(t_stack *stack_a)
 {
-	int mistakes;
-	int total_pairs;
-	t_stack *current;
-	t_stack *compare;
+	int		mistakes;
+	int		total_pairs;
+	t_stack	*current;
+	t_stack	*compare;
 
 	mistakes = 0;
 	total_pairs = 0;
 	current = stack_a;
-	while(current)
+	while (current)
 	{
 		compare = current->next;
-		while(compare)
+		while (compare)
 		{
-			if(current->value > compare->value)
+			if (current->value > compare->value)
 				mistakes++;
 			total_pairs++;
 			compare = compare->next;
 		}
 		current = current->next;
 	}
-	if(total_pairs > 0)
-		return((double)mistakes / (double)total_pairs);
+	if (total_pairs > 0)
+		return ((double)mistakes / (double)total_pairs);
 	return (0);
 }

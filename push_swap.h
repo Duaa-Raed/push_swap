@@ -1,7 +1,12 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+# define MODE_ADAPTIVE 0
+# define MODE_SIMPLE 1
+# define MODE_MEDIUM 2
+# define MODE_COMPLEX 3
 
 #include <unistd.h>
+#include <stdlib.h>
 
 typedef struct s_stack
 {
@@ -12,8 +17,17 @@ typedef struct s_stack
 
 typedef struct s_bench
 {
-	int	count[11];
+	int		count[11];
+	double	disorder;
+	char	*strategy;
+	char	*complexity;
 }	t_bench;
+
+typedef struct s_opts
+{
+	int	mode;
+	int	bench;
+}	t_opts;
 
 
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench);
@@ -28,12 +42,34 @@ int		is_sorted(t_stack *stack_a);
 void	assign_index(t_stack *stack_a);
 void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 
+//actions
+void	pa(t_stack **a, t_stack **b, t_bench *bench);
+void	pb(t_stack **a, t_stack **b, t_bench *bench);
+void	sa(t_stack **a, t_bench *bench);
+void	sb(t_stack **b, t_bench *bench);
+void	ss(t_stack **a, t_stack **b, t_bench *bench);
+int		swap_top(t_stack **s);
+int		push_top(t_stack **from, t_stack **to);
+int		rotate_top(t_stack **s);
+int		rev_rotate_top(t_stack **s);
+void	rb(t_stack **b, t_bench *bench);
+void	rr(t_stack **a, t_stack **b, t_bench *bench);
+void	rrb(t_stack **b, t_bench *bench);
+void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 
-void	pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
-void	pb(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
-void	ra(t_stack **stack_a, t_bench *bench);
-void	rra(t_stack **stack_a, t_bench *bench);
-void	rb(t_stack **stack_b, t_bench *bench);
+
+void	init_bench(t_bench *bench);
+int		total_operation(t_bench *bench);
+void	put_number(int n);
+void	put_str(char *s);
+void	print_percent(double d);
+void	print_bench(t_bench *bench);
 
 
+int		parse_args(int argc, char **argv, t_stack **a, t_opts *opts);
+void	run_sort(t_stack **a, t_stack **b, t_bench *bench, t_opts *opts);
+int		str_equal(char *s1, char *s2);
+int		add_back(t_stack **stack, int value);
+void	stack_free(t_stack **stack);
+int		exit_error(t_stack **a);
 #endif

@@ -1,70 +1,30 @@
 #include "push_swap.h"
 
-static	t_stack *find_last(t_stack *stack)
+void	ra(t_stack **a, t_bench *bench)
 {
-	t_stack	*temp;
-
-	temp = stack;
-	while (temp -> next)
-	{
-		temp = temp->next;
-	}
-	return (temp);
-}
-void	ra(t_stack **stack_a, t_bench *bench)
-{
-	t_stack	*temp;
-	t_stack *last_node;
-
-	if (!(*stack_a) || !(*stack_a)->next)
- 		return ;
-	temp = *stack_a;
-	last_node = find_last(*stack_a);
-	*stack_a = (*stack_a) -> next;
-	last_node -> next = temp;
-	temp -> next = NULL;
+	if (!rotate_top(a))
+		return ;
 	bench->count[5]++;
+	write(1, "ra\n", 3);
 }
-void	rb(t_stack **stack_b, t_bench *bench)
-{
-	t_stack	*temp;
-	t_stack *last_node;
 
-	if (!(*stack_b) || !(*stack_b)->next)
- 		return ;
-	temp = *stack_b;
-	last_node = find_last(*stack_b);
-	*stack_b = (*stack_b) -> next;
-	last_node -> next = temp;
-	temp -> next = NULL;
+void	rb(t_stack **b, t_bench *bench)
+{
+	if (!rotate_top(b))
+		return ;
 	bench->count[6]++;
+	write(1, "rb\n", 3);
 }
 
-void	rr(t_stack **stack_b, t_bench *bench, t_stack **stack_a)
+void	rr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_stack	*temp_a;
-	t_stack	*temp_b;
-	t_stack *last_node;
-	rotated = 0;
+	int	moved_a;
+	int	moved_b;
 
-	if ((*stack_b) && (*stack_b)->next)
-	{
-		temp_b = *stack_b;
-		last_node = find_last(*stack_b);
-		*stack_b = (*stack_b) -> next;
-		last_node -> next = temp_b;
-		temp_b -> next = NULL;
-		rotated = 1;
-	}
-	if ((*stack_a) && (*stack_a)->next)
- 	{
-		temp_a = *stack_a;
-		last_node = find_last(*stack_a);
-		*stack_a = (*stack_a) -> next;
-		last_node -> next = temp_a;
-		temp_a -> next = NULL;
-		rotated = 1
-	}
-	if(rotated)
-		bench->count[7]++;
+	moved_a = rotate_top(a);
+	moved_b = rotate_top(b);
+	if (!moved_a && !moved_b)
+		return ;
+	bench->count[7]++;
+	write(1, "rr\n", 3);
 }

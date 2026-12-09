@@ -1,80 +1,46 @@
 #include "push_swap.h"
 
-void	pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_stack *temp;
-
-	if(!*stack_b)
-		return;
-	temp = *stack_b;
-	*stack_b = *stack_b -> next;
-	temp -> next = *stack_a;
-	*stack_a = temp;
+	if (!push_top(b, a))
+		return ;
 	bench->count[3]++;
+	write(1, "pa\n", 3);
 }
 
-void	pb(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_stack *temp;
-
-	if(!*stack_a)
-		return;
-	temp = *stack_a;
-	*stack_a = *stack_a -> next;
-	temp -> next = *stack_b;
-	*stack_b = temp;
+	if (!push_top(a, b))
+		return ;
 	bench->count[4]++;
+	write(1, "pb\n", 3);
 }
 
-void	sa(t_stack **stack_a, t_bench *bench)
+void	sa(t_stack **a, t_bench *bench)
 {
-	t_stack *temp;
-
-	if (!(*stack_a) || !(*stack_a)->next)
+	if (!swap_top(a))
 		return ;
-	temp = *stack_a;
-	*stack_a = (*stack_a)->next;
-	temp->next = (*stack_a)->next;
-	(*stack_a)->next = temp;
 	bench->count[0]++;
+	write(1, "sa\n", 3);
 }
 
-void	sb(t_stack **stack_b, t_bench *bench)
+void	sb(t_stack **b, t_bench *bench)
 {
-	t_stack *temp;
-
-	if (!(*stack_b) || !(*stack_b)->next)
+	if (!swap_top(b))
 		return ;
-	temp = *stack_b;
-	*stack_b = (*stack_b)->next;
-	temp->next = (*stack_b)->next;
-	(*stack_b)->next = temp;
 	bench->count[1]++;
+	write(1, "sb\n", 3);
 }
 
-void	ss(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_stack *temp_a;
-	t_stack *temp_b;
-	int	swapped;
+	int	moved_a;
+	int	moved_b;
 
-	swapped = 0;
-	if (*stack_a && (*stack_a)->next)
-	{
-		temp_a = *stack_a;
-		*stack_a = (*stack_a)->next;
-		temp_a->next = (*stack_a)->next;
-		(*stack_a)->next = temp_a;
-		swapped = 1;
-	}
-	if (*stack_b && (*stack_b)->next)
-	{
-		temp_b = *stack_b;
-		*stack_b = (*stack_b)->next;
-		temp_b->next = (*stack_b)->next;
-		(*stack_b)->next = temp_b;
-		swapped = 1;
-	}
-	if (swapped)
-		bench->count[2]++;
+	moved_a = swap_top(a);
+	moved_b = swap_top(b);
+	if (!moved_a && !moved_b)
+		return ;
+	bench->count[2]++;
+	write(1, "ss\n", 3);
 }
