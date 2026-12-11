@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int	parse_int(char *s, int *out)
+/*static int	parse_int(char *s, int *out)
 {
 	long	n;
 	int		sign;
@@ -19,6 +19,34 @@ static int	parse_int(char *s, int *out)
 	{
 		n = n * 10 + (*s - '0');
 		if (n * sign > 2147483647L || n * sign < -2147483648L)
+			return (0);
+		s++;
+	}
+	if (*s)
+		return (0);
+	*out = (int)(n * sign);
+	return (1);
+}*/
+
+static int	parse_int(char *s, int *out)
+{
+	long long	n;
+	int			sign;
+
+	sign = 1;
+	if (*s == '-' || *s == '+')
+	{
+		if (*s == '-')
+			sign = -1;
+		s++;
+	}
+	if (!*s)
+		return (0);
+	n = 0;
+	while (*s >= '0' && *s <= '9')
+	{
+		n = n * 10 + (*s - '0');
+		if (n * sign > 2147483647LL || n * sign < -2147483648LL)
 			return (0);
 		s++;
 	}

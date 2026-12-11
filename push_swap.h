@@ -56,6 +56,8 @@ void	rb(t_stack **b, t_bench *bench);
 void	rr(t_stack **a, t_stack **b, t_bench *bench);
 void	rrb(t_stack **b, t_bench *bench);
 void	rrr(t_stack **a, t_stack **b, t_bench *bench);
+void	ra(t_stack **a, t_bench *bench);
+void	rra(t_stack **a, t_bench *bench);
 
 
 void	init_bench(t_bench *bench);
