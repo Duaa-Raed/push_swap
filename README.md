@@ -1,7 +1,7 @@
 *This project has been created as part of the 42 curriculum by dalinein, ratieh*
 
 push_swap
-## Description
+### Description
 
 push_swap sorts a list of distinct integers using two stacks, a and b, and a fixed set of operations (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr). The program prints on standard output the sequence of operations that sorts stack a in ascending order, with the smallest number on top, one operation per line.
 
@@ -14,7 +14,7 @@ Adaptive (--adaptive, default): measures the disorder of the input and picks one
 
 Inputs of 3 and 5 numbers use dedicated routines in adaptive mode. The other flags always use their own algorithm.
 
-## Instructions
+### Instructions
 **Compilation**
 make
 
@@ -69,7 +69,7 @@ Disorder	Method	Claimed complexity
 
 The thresholds are the regime boundaries defined by the subject. Measured operation counts for 100 and 500 random numbers are listed under Performance below.
 
-## Performance
+### Performance
 
 Measured on random inputs with the checker_linux binary:
 
@@ -86,11 +86,13 @@ Simple	O(n²)	O(n) for the two stacks
 Medium	O(n√n)	O(n)
 Complex	O(n log n)	O(n)
 Adaptive	Depends on regime	O(n)
-Resources
+
+### Resources
 42 push_swap subject.
 Radix sort: https://en.wikipedia.org/wiki/Radix_sort
 Selection sort: https://en.wikipedia.org/wiki/Selection_sort
 Big O notation: https://en.wikipedia.org/wiki/Big_O_notation
+
 ### Use of AI
 
 We used an AI assistant (Claude) during this project, for the following tasks:
