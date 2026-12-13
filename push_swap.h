@@ -34,6 +34,8 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench);
 void	sort_medium(t_stack **a, t_stack **b, t_bench *bench);
 void	push_back_to_a(t_stack **a, t_stack **b, t_bench *bench);
 void	sort_complex(t_stack **a, t_stack **b, t_bench *bench);
+void	sort_three(t_stack **a, t_bench *bench);
+void	sort_five(t_stack **a, t_stack **b, t_bench *bench);
 
 
 double	compute_disorder(t_stack *stack_a);
