@@ -89,9 +89,9 @@ Adaptive	Depends on regime	O(n)
 
 ### Resources
 42 push_swap subject.
-Radix sort: https://en.wikipedia.org/wiki/Radix_sort
-Selection sort: https://en.wikipedia.org/wiki/Selection_sort
-Big O notation: https://en.wikipedia.org/wiki/Big_O_notation
+-Radix sort: https://en.wikipedia.org/wiki/Radix_sort
+-Selection sort: https://en.wikipedia.org/wiki/Selection_sort
+-Big O notation: https://en.wikipedia.org/wiki/Big_O_notation
 
 ### Use of AI
 
@@ -100,8 +100,6 @@ We used an AI assistant (Claude) during this project, for the following tasks:
 - **Understanding the subject:** explaining the requirements, the complexity model, and how the disorder metric is computed.
 - **Splitting the work:** proposing how to divide the files and tasks between the two of us.
 - **Step-by-step debugging:** reviewing errors one at a time, tracing the operations by hand on small inputs, and checking the logic of each function before we moved on.
-
-[TODO: describe honestly which parts used AI and for what. Example: explanations of the algorithms, debugging suggestions, review of the README. State that all code was read, tested with the checker and valgrind, and explained by both learners.]
 
 ## Contributions
 
