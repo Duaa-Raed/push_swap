@@ -44,7 +44,8 @@ The disorder is computed on the initial stack before any move: the number of pai
 **Small inputs**
 3 numbers (sort_three): compares the ranks of the three elements and applies at most two operations.
 5 numbers (sort_five): pushes the two smallest ranks to b (rotating a with ra until they reach the top), sorts the remaining three with sort_three, then pushes the two back with pa. An sb is used when needed so that b holds the value 1 on top of 0.
-Simple — O(n²)
+
+**Simple — O(n²)**
 
 Repeatedly brings the smallest remaining element to the top of a with ra or rra, whichever is shorter, and pushes it to b. When a is sorted, all elements are pushed back with pa. Each extraction costs at most about n/2 rotations, so the total is O(n²).
 
