@@ -108,7 +108,7 @@ We used an AI assistant (Claude) during this project, for the following tasks:
 - Parsing and errors: `parse.c`, `stack_utils.c`, `stack_moves.c`, `utils.c`.
 - Strategy selection and project setup: `strategy.c`, `push_swap.h`, `Makefile`.
 
-**LOGIN_RAGH**
+**LOGIN_RAGHAD**
 - Stack operations: `actions_push_swap.c`, `actions_rotate.c`, `actions_reverse_rotate.c`.
 - Benchmark mode: `bench.c`, `bench_print.c`.
 - Radix sort for `--complex`: `complex_sort.c`.
